@@ -1,10 +1,10 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService as NestJwtService} from '@nestjs/common';
-import {JwtPayload} from '../types/jwt.type.js'
+import { JwtService as NestJwtService } from '@nestjs/jwt';
+import { JwtPayload } from '../types/jwt.type.js';
 
 @Injectable()
-export class JwtService {
-  constructor(private readonly jwt: NestJwtService){ }
+export class JwtServicee {
+  constructor(private readonly jwt: NestJwtService) { }
 
   //Token yaratadi
   generateToken(data: JwtPayload): string {
@@ -12,7 +12,7 @@ export class JwtService {
   }
 
   //Token tekshiradi va malumot qaytaradi !
-  verifyToken(token: string): JwtPayload{
+  verifyToken(token: string): JwtPayload {
     try {
       return this.jwt.verify(token)
     } catch (error) {

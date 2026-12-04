@@ -5,7 +5,7 @@ import { UserService } from './user.service.js';
 export class UserController {
   constructor(private readonly service: UserService) { }
 
-  @Get()
+  @Get("users")
   getAll() {
     return this.service.getAllUsers()
   }
