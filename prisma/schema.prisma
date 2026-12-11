@@ -1,11 +1,10 @@
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
- // url      = env("DATABASE_URL")
+  //url      = env("DATABASE_URL")
 }
 
 enum UserRole {
@@ -30,12 +29,12 @@ model User {
 }
 
 model Game {
-  id        Int      @id @default(autoincrement())
-  name      String
-  photo     String
-  gameLink  String
-  video     String?
-  status    GameType @default(NONE)
+  id       Int      @id @default(autoincrement())
+  name     String
+  photo    String
+  gameLink String
+  video    String?
+  status   GameType @default(NONE)
 
   gameHistory  GameHistory[]
   gameCategory GameCategory[]
